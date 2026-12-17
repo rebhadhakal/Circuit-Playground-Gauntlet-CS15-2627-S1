@@ -11,6 +11,7 @@ The Circuit Playground is continuously checking the values from the acceleromete
 """
 
 from adafruit_circuitplayground.express import cpx
+cpx.pixels.brightness = 0.5
 
 # Setup code goes here
 # - Import libraries
@@ -20,9 +21,13 @@ from adafruit_circuitplayground.express import cpx
 # - And so on
 
 while True:
-    # Looping code goes here
-    # - Checking for inputs
-    # - Processing data
-    # - Updating outputs
-    # - And so on
-    pass
+        x=cpx.acceleration
+        y=cpx.acceleration
+        z=cpx.acceleration
+        red = int((x + 9.81) / 19.62*255)
+        green = int((y + 9.81) / 19.62*255)
+        blue = int((z + 9.81) / 19.62*255)
+        red = max(0, min(255, red))
+        green = max(0, min(255, green))
+        blue = max(0, min(255, blue))
+        cpx.pixels.fill((red, green, blue))

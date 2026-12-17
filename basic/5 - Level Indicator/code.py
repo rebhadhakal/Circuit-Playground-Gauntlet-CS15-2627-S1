@@ -9,7 +9,29 @@ The Circuit Playground Express in continuously checking its accelerometer values
 """
 
 from adafruit_circuitplayground.express import cpx
-
+cpx.pixels.brightness = 0.5
+while True:
+    x = cpx.acceleration
+    y=cpx.acceleration
+    z=cpx.acceleration
+    if x >= -1 and x <= 1 and y >= -1 and y <= 1:
+        cpx.stop_tone()
+        cpx.pixels.fill((0, 255, 0))
+    else:
+        cpx.start_tone(500)
+        cpx.pixels.fill((0, 0, 0))
+        if x > 1:
+            for i in range(5, 10):
+                cpx.pixels[i] = (255,89,89)
+        if x < -1:
+            for i in range(5):
+                cpx.pixels[i] = (255,89,89)
+        if y > 1:
+            for i in [0, 1, 2, 7, 8, 9]:
+                cpx.pixels[i] = (255,89,89)
+        if y < -1:
+            for i in range(2, 8):
+                cpx.pixels[i] = (255,89,89)
 # Setup code goes here
 # - Import libraries
 # - Set NeoPixel brightness
